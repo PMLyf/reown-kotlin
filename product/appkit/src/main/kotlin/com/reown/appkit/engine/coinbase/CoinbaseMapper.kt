@@ -4,6 +4,7 @@ import com.coinbase.android.nativesdk.message.request.AddChainNativeCurrency
 import com.coinbase.android.nativesdk.message.request.WatchAssetOptions
 import com.coinbase.android.nativesdk.message.request.Web3JsonRPC
 import com.coinbase.android.nativesdk.message.response.ActionResult
+import com.reown.appkit.utils.hexToBigDecimal
 import com.reown.util.Empty
 import org.json.JSONArray
 import org.json.JSONObject
@@ -125,7 +126,7 @@ private fun String.removePrefix() = removePrefix("0x")
 
 private fun parseJsonArray(jsonString: String): List<String> = jsonString.trim('[', ']').split(",").map { it.trim() }
 
-private fun String.convertHexValueToWeiValue() = BigDecimal(removePrefix().toLong(16).toString())
+internal fun String.convertHexValueToWeiValue(): BigDecimal = hexToBigDecimal()
 
 private fun String.getChainId() = split(":").lastOrNull() ?: String.Empty
 

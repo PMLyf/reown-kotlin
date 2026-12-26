@@ -1,6 +1,7 @@
 package com.reown.appkit.domain.model
 
 import com.reown.appkit.client.Modal
+import com.reown.appkit.utils.hexToBigDecimal
 import java.math.BigDecimal
 
 internal data class Balance(
@@ -9,13 +10,11 @@ internal data class Balance(
 ) {
     private val weiFactor = BigDecimal.TEN.pow(token.decimal)
 
-    private val value = hexValue.convertBalanceHexToBigDecimal().toWei(weiFactor)
+    private val value = hexValue.hexToBigDecimal().toWei(weiFactor)
     private val symbol = token.symbol
 
     val valueWithSymbol: String
         get() = "$value $symbol"
 }
-
-private fun String.convertBalanceHexToBigDecimal() = BigDecimal(this.substring(2).toLong(16).toString())
 
 private fun BigDecimal.toWei(weiFactor: BigDecimal) = this.divide(weiFactor)
